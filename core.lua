@@ -28,6 +28,7 @@ local manifest = load_optional('data/manifest.lua') or {}
 local atlases = manifest.atlases or {}
 local objects = manifest.objects or {}
 local sounds = manifest.sounds or {}
+local icon = manifest.icon
 
 local function prefixed(key)
 	return ((mod.prefix and mod.prefix ~= '') and (mod.prefix .. '_') or '') .. key
@@ -45,6 +46,20 @@ for _, a in ipairs(atlases) do
 		py = a.py,
 		frames = a.frames,
 		atlas_table = a.atlas_table or 'ASSET_ATLAS',
+	})
+end
+
+-- Mod-list icon. Steamodded shows the `<prefix>_modicon` atlas next to the mod in
+-- its menu; registering it (key `modicon` gets the prefix) is enough. Optional, so
+-- empty packs stay iconless rather than referencing a missing file.
+if icon and icon.path then
+	SMODS.Atlas({
+		key = 'modicon',
+		path = icon.path,
+		px = icon.px,
+		py = icon.py,
+		frames = icon.frames,
+		atlas_table = icon.frames and 'ANIMATION_ATLAS' or 'ASSET_ATLAS',
 	})
 end
 
